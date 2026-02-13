@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Last Question 💌</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Fredoka', sans-serif;
+  text-align: center;
+  overflow: hidden; /* remove scroll */
+  background: url("https://gifdb.com/images/high/black-background-blue-meteor-shower-96b6ypkabnn7d0jm.gif") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Ribbon Banner */
+.ribbon {
+  font-family: 'Lobster', cursive;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  padding: 15px 60px;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6, #60a5fa);
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  text-shadow: 0 3px 6px rgba(0,0,0,0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: floatRibbon 3s ease-in-out infinite;
+  margin-top: 15px;
+}
+
+.ribbon:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+@keyframes floatRibbon {
+  0%, 50% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(-1deg); }
+}
+
+/* Flower Layout */
+.flower-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 60px;
+  position: relative;
+  z-index: 2;
+  height: calc(100% - 180px); /* leave space for ribbon + button */
+}
+
+/* Individual Flowers */
+.flower {
+  width: 110px;
+  height: 110px;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s ease;
+  animation: floatFlower 3s ease-in-out infinite alternate;
+  border: 3px solid rgba(37,99,235,0.8);
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(37,99,235,0.6), 0 0 25px rgba(59,130,246,0.5);
+}
+
+.flower:hover {
+  transform: scale(1.2) rotate(-5deg);
+  box-shadow: 0 0 20px rgba(37,99,235,0.8), 0 0 30px rgba(59,130,246,0.7);
+}
+
+.flower img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+/* GIF toggle */
+.flower img[data-gif] { display: none; }
+.flower:hover img[data-gif],
+.flower.show-gif img[data-gif] { display: block; }
+.flower:hover img[data-png],
+.flower.show-gif img[data-png] { display: none; }
+
+@keyframes floatFlower {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+/* Card */
+.card {
+  position: absolute;
+  top: 140px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  width: 320px;
+  padding: 28px;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  background: rgba(0, 0, 60, 0.85);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 0 15px rgba(37,99,235,0.6), 0 0 25px rgba(59,130,246,0.5);
+  color: #ffffff;
+  display: none;
+  opacity: 0;
+  z-index: 10;
+  transition: all 0.5s ease;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 28px;
+  background: linear-gradient(45deg, #3b82f6, #1e40af, #60a5fa, #3b82f6);
+  z-index: -1;
+  animation: borderMove 4s linear infinite;
+}
+
+@keyframes borderMove {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(360deg); }
+}
+
+.card::before {
+  content: "💖";
+  font-size: 26px;
+  position: absolute;
+  top: -15px;
+  right: 15px;
+}
+
+/* Card appear animation */
+.card.show {
+  display: block;
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px) scale(1);
+  animation: cardFloat 0.6s ease forwards;
+}
+
+@keyframes cardFloat {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.8); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(-10px) scale(1); }
+}
+
+.card p {
+  font-family: 'Mochiy Pop P One', cursive;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+/* Hunter x Hunter Button */
+.last-page-btn {
+  font-family: 'Mochiy Pop P One', sans-serif;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at top left, #1e3a8a, #3b82f6);
+  border: 3px solid #60a5fa;
+  color: #e0f2fe;
+  font-size: 16px;
+  padding: 15px 35px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #1e40af, 0 0 20px rgba(59,130,246,0.7), 0 0 40px rgba(37,99,235,0.5);
+  transition: 0.3s ease-in-out;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px #e0f2fe, 0 0 10px #60a5fa, 0 0 15px #3b82f6;
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+.last-page-btn:hover {
+  transform: translateX(-50%) translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 0 #1e40af, 0 0 30px rgba(59,130,246,0.8), 0 0 50px rgba(37,99,235,0.7);
+  background: radial-gradient(circle at top left, #3b82f6, #1e3a8a);
+}
+
+.last-page-btn:active {
+  transform: translateX(-50%) translateY(5px) scale(0.98);
+  box-shadow: 0 4px 0 #1e40af, 0 0 15px rgba(59,130,246,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="ribbon">Click them one by one 💌</h1>
+
+<div class="flower-container">
+  <!-- 6 Flowers with cards -->
+  <div class="flower" onclick="toggleCard(this)">
+    <img src="https://media1.tenor.com/m/zZBeekcxu_EAAAAC/cat-silly.gif" data-png>
+    <img src="https://www.icegif.com/wp-content/uploads/2023/05/icegif-190.gif" data-gif>
+    <div class="card"><p>Alam mo bang totoo yung sinabi ko sayo noon sana naaalala mo pa. 💖</p></div>
+  </div>
+
+  <div class="flower" onclick="toggleCard(this)">
+    <img src="https://media1.tenor.com/m/4z-f_gzsnT8AAAAC/cat-smack.gif" data-png>
+    <img src="https://media.tenor.com/QWAo2echlVEAAAAC/cute.gif" data-gif>
+    <div class="card"><p>Do you already have someone you’re dating? I hope you don’t and I hope you never will haha 🌸</p></div>
+  </div>
+
+  <div class="flower" onclick="toggleCard(this)">
+    <img src="https://media.tenor.com/v6j3qu9ZmMIAAAAM/funny-cat.gif" data-png>
+    <img src="https://media.tenor.com/LRDMe1QpqFYAAAAC/cat-cute.gif" data-gif>
+    <div class="card"><p>Because if you do, it should be me and no one else😄</p></div>
+  </div>
+
+  <div class="flower" onclick="toggleCard(this)">
+    <img src="https://media.tenor.com/uZlEERJn_fgAAAAM/milly-silly-cat.gif" data-png>
+    <img src="https://i.pinimg.com/originals/33/82/cc/3382cc9cfac5588e571d51a8bbee69f3.gif" data-gif>
+    <div class="card"><p>Just kidding. But do you know why I did this? It’s because I always think about you without even knowing why, so I hope you’ll like it.🌹</p></div>
+  </div>
+
+  <div class="flower" onclick="toggleCard(this)">
+    <img src="https://media.tenor.com/QfDCziYEjg0AAAAM/funny-cat.gif" data-png>
+    <img src="https://i.pinimg.com/originals/56/6e/90/566e9028db7d747376f2783ff24d7d23.gif" data-gif>
+    <div class="card"><p>I hope you’re always happy and not too stressed..sapakin mo na lang yung prof nyo pag naiinis ka na hahaha charr. But you know, I rarely do things like this because I really want to thank you—seeing you makes me happy. Kaso lagi kang pasimpleng kunwari di ako nakita😤 tapos minsan pag nakita na ko sa malayo pag masasalubong ako minsan sa iba na yun dadaan hayysstt, so weird. But that’s actually kinda cute.</p></div>
+  </div>
+
+  <div class="flower" onclick="toggleCard(this)">
+    <img src="https://media.tenor.com/owsPz6f26FcAAAAM/happy-cat-silly-cat.gif" data-png>
+    <img src="https://i.pinimg.com/originals/db/33/ee/db33ee497dd0d5f1066b4709d9514259.gif" data-gif>
+    <div class="card"><p>Alam mo bang naasa parin ako dun sa sinabi mong lalabas tayo tas hanggang ngayon di man lang natutuloy, Kaya naiinis ako sayo kase di mo yun tinupad🤬.</p></div>
+  </div>
+</div>
+
+<a href="lastpage.html">
+  <button class="last-page-btn">NEXT💌</button>
+</a>
+
+<script>
+const nextBtn = document.querySelector('.last-page-btn');
+
+function toggleCard(clickedFlower) {
+  const allCards = document.querySelectorAll('.card');
+  let anyOpen = false;
+
+  allCards.forEach(card => {
+    if (card !== clickedFlower.querySelector('.card')) {
+      card.classList.remove('show');
+      card.parentElement.classList.remove('show-gif');
+    }
+  });
+
+  const card = clickedFlower.querySelector('.card');
+  card.classList.toggle('show');
+  clickedFlower.classList.toggle('show-gif');
+
+  // Check if any card is open
+  allCards.forEach(card => {
+    if (card.classList.contains('show')) anyOpen = true;
+  });
+
+  // Hide or show NEXT button
+  if (anyOpen) {
+    nextBtn.style.display = 'none';
+  } else {
+    nextBtn.style.display = 'block';
+  }
+}
+</script>
+
+</body>
+</html>

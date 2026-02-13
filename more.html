@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More Surprises 💖</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sacramento&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  padding: 40px;
+  background: url('https://static01.nyt.com/images/2017/03/28/well/mfrl_hike/mfrl_hike-superJumbo.gif') center/cover no-repeat;
+  overflow-x: hidden;
+}
+
+/* Heading */
+h1 {
+  color: #03010c; /* removed transparency */
+  font-family: 'Lobster', cursive;
+  font-size: 60px;
+  margin-bottom: 30px;
+  text-shadow: 3px 3px 8px rgb(66, 218, 238);
+  animation: floatText 3s ease-in-out infinite;
+}
+
+@keyframes floatText {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Card */
+.top-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(0,0,0,0.75), rgba(28, 122, 146, 0.85));
+  color: #fff;
+  padding: 30px;
+  border-radius: 25px;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  animation: cardPulse 4s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+
+/* Card hover effect */
+.top-card:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+@keyframes cardPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Text inside card */
+.card-text {
+  flex: 1;
+  text-align: left;
+  font-size: 24px;
+  line-height: 1.6;
+  font-family: 'Lobster', cursive;
+  color: #fefefe;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Image inside card */
+.card-image img {
+  width: 120px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  transition: transform 0.3s;
+}
+
+.card-image img:hover {
+  transform: rotate(5deg) scale(1.05);
+}
+
+/* Corner GIF */
+.corner-gif {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  background: #fff;
+  animation: bounce 3s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Buttons */
+.button-container {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  border: 2px solid #0ff;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #001f3f, #005f99);
+  color: #00f0ff;
+  font-family: 'Orbitron', monospace;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(250, 245, 248, 0.94), 0 0 40px #00d4ff, 0 0 60px rgb(224, 231, 231);
+  transition: all 0.3s;
+  animation: spaceshipGlow 2s infinite alternate;
+}
+
+/* Button hover effect */
+button:hover {
+  transform: scale(1.15) rotate(-2deg);
+  box-shadow: 0 0 35px #0ff, 0 0 70px #00d4ff, 0 0 100px #0ff;
+}
+
+@keyframes spaceshipGlow {
+  0% { box-shadow: 0 0 15px #0ff, 0 0 30px #00d4ff, 0 0 45px #0ff; }
+  100% { box-shadow: 0 0 35px #0ff, 0 0 70px #00d4ff, 0 0 100px #0ff; }
+}
+
+/* Page indicator */
+.page {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+<body>
+
+<h1>Pero seryoso yung tanong ko 💖</h1>
+
+<div class="top-card">
+
+  <img class="corner-gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Cartoon GIF">
+
+  <div class="card-text">
+    <p>
+      Umm… wait a moment, because I don’t really know where to start. But if you’re ready, just click the button. ✨
+    </p>
+  </div>
+
+  <div class="card-image">
+    <img src="https://scontent.fpag2-1.fna.fbcdn.net/v/t39.30808-6/481205249_618937980909651_1631380072445111246_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFY0WEobZmF8djCoqYopJmvMHJ7S0b6zAkwcntLRvrMCSDN-hDvm5X_lGV49FwlSsjBZKzqYK49dj-ovR3sl5-3&_nc_ohc=gkluQ71jIs0Q7kNvwF4zTxj&_nc_oc=AdlieEDNkIiyJDsZe68jOYZtCqKAkOl-WgM0myjDaDb8xpF7W9hwqQU4HNR2bUpssNc&_nc_zt=23&_nc_ht=scontent.fpag2-1.fna&_nc_gid=AhFHHlfI0u24YHeqPT4r3g&oh=00_Afu9nF0pCBtltsIVlDczk3WhhHMohdsGz9njByTvbBt4_g&oe=69925E65" alt="Cute photo">
+  </div>
+
+</div>
+
+<div class="button-container">
+  <button onclick="window.location.href='next.html'">Click Here ➡</button>
+</div>
+
+</body>
+</html>

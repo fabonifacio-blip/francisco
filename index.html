@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Surprise 💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&display=swap');
+
+  body {
+    font-family: 'Mochiy Pop P One', sans-serif;
+    text-align: center;
+    background: url('https://wallpaperaccess.com/full/8351171.gif') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    color: #080820;
+    margin-bottom: 20px;
+    font-size: 50px;
+    text-shadow: 2px 2px 6px rgba(51, 215, 14, 0.25);
+  }
+
+  #frontContainer {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin-bottom: 20px;
+  }
+
+  #frontImg {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.6), 0 5px 20px rgba(0,0,0,0.3);
+    animation: floatAnime 3s ease-in-out infinite alternate;
+  }
+
+  /* Floating animation for a subtle anime vibe */
+  @keyframes floatAnime {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-10px); }
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    border-radius: 50%;
+    filter: blur(4px);
+  }
+
+  /* RGB pulsating glow for canvas */
+  @keyframes rgbGlow {
+    0% { box-shadow: 0 0 30px hsl(0,100%,50%); }
+    25% { box-shadow: 0 0 30px hsl(120,100%,50%); }
+    50% { box-shadow: 0 0 30px hsl(240,100%,50%); }
+    75% { box-shadow: 0 0 30px hsl(60,100%,50%); }
+    100% { box-shadow: 0 0 30px hsl(0,100%,50%); }
+  }
+
+  .runner-container {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    z-index: 2;
+  }
+
+  #jogGif {
+    width: 120px;
+    height: 120px;
+    position: absolute;
+    left: -140px;
+    bottom: 0;
+    animation: runAcross 7s linear infinite;
+  }
+
+  @keyframes runAcross {
+    0% { left: -140px; }
+    100% { left: 100%; }
+  }
+
+  .button-container {
+    display: flex;
+    gap: 20px;
+    z-index: 2;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    position: relative;
+    font-weight: bold;
+  }
+
+  /* Anime-style hover effect */
+  button:hover {
+    transform: scale(1.15) rotate(-2deg);
+    box-shadow: 0 8px 25px rgba(255,255,255,0.7), 0 5px 20px rgba(0,0,0,0.3);
+  }
+
+  #yesBtn {
+    background: linear-gradient(45deg, #14e83f, #1febaa);
+    color: #000000ec;
+  }
+
+  #noBtn {
+    background: linear-gradient(45deg, #e862b6, #cc1f84);
+    color: rgb(239, 234, 234);
+    position: relative;
+  }
+
+  .chess {
+    position: absolute;
+    top: -50px;
+    font-size: 28px;
+    color: black;
+    text-shadow: 1px 1px 0 gold, -1px -1px 0 gold, 1px -1px 0 gold, -1px 1px 0 gold;
+    animation: fall linear infinite;
+    opacity: 0.9;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Will you go out with me this Valentine's? 💖</h1>
+
+<div id="frontContainer">
+  <img id="frontImg" src="https://scontent.fpag2-1.fna.fbcdn.net/v/t39.30808-6/481999514_620960774040705_7629545605105552865_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeG6O0wofq-2ovKG4-N9j_C1IoXnMKCtXOUihecwoK1c5ZxsXtS5--6EuEL0xvHbbuj3jRwDNxTWijrMaKOLL01C&_nc_ohc=WtSmb68d2PkQ7kNvwGN1xxf&_nc_oc=Adlx0vCIoswiRUWD4NtDsQQRdfGGvPwEi6SrhCFoWsE8RTkDUX6GEoDn1U1pUThetuo&_nc_zt=23&_nc_ht=scontent.fpag2-1.fna&_nc_gid=vwTZJudqip48-tMFpnrH2A&oh=00_AfvUO9SJcB9mXjs82x0XypmI2roHaK6UOvFTMIBl4vcDBg&oe=698FB50F" alt="IzzeY">
+  <canvas id="beatCanvas" width="250" height="250"></canvas>
+</div>
+
+<div class="runner-container">
+  <img id="jogGif" src="https://cdnl.iconscout.com/lottie/premium/thumb/girl-jogging-animated-icon-download-in-lottie-json-gif-static-svg-file-formats--run-fitness-workout-morning-user-interface-pack-icons-8868803.gif" alt="Jogging GIF">
+</div>
+
+<div class="button-container">
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<audio id="noSound" src="cute-sound.mp3"></audio>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const noSound = document.getElementById('noSound');
+
+yesBtn.addEventListener('click', () => window.location.href = 'selection.html');
+
+noBtn.addEventListener('mouseover', () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+  noSound.currentTime = 0;
+  noSound.play();
+});
+
+// Chess rain
+const chessPieces = ['♟', '♜', '♞', '♝', '♛', '♚', '♙', '♖', '♘', '♗', '♕', '♔'];
+function createChess() {
+  const chess = document.createElement('div');
+  chess.classList.add('chess');
+  chess.textContent = chessPieces[Math.floor(Math.random() * chessPieces.length)];
+  chess.style.left = Math.random() * window.innerWidth + 'px';
+  chess.style.animationDuration = (Math.random() * 3 + 4) + 's';
+  chess.style.fontSize = (Math.random() * 12 + 20) + 'px';
+  document.body.appendChild(chess);
+  setTimeout(() => chess.remove(), 7000);
+}
+setInterval(createChess, 300);
+
+// Auto-beat visualizer with RGB glow
+const canvas = document.getElementById('beatCanvas');
+const ctx = canvas.getContext('2d');
+const bars = 64;
+const radius = 120;
+let tick = 0;
+
+function draw() {
+  requestAnimationFrame(draw);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  for(let i=0;i<bars;i++){
+    const angle = (i/bars) * Math.PI*2;
+    const barHeight = 10 + Math.abs(Math.sin(tick + i*0.3)) * 40;
+    const x1 = canvas.width/2 + Math.cos(angle) * radius;
+    const y1 = canvas.height/2 + Math.sin(angle) * radius;
+    const x2 = canvas.width/2 + Math.cos(angle) * (radius + barHeight);
+    const y2 = canvas.height/2 + Math.sin(angle) * (radius + barHeight);
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    // RGB cycling effect
+    const hue = (i*6 + tick*10) % 360;
+    ctx.strokeStyle = `hsl(${hue}, 100%, 50%)`;
+    ctx.lineWidth = 4;
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = `hsl(${hue}, 100%, 50%)`;
+    ctx.stroke();
+  }
+  tick += 0.05;
+}
+draw();
+</script>
+
+</body>
+</html>
